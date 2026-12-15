@@ -1,0 +1,25 @@
+# Proprietary competition data: never commit
+*.csv
+*.pdf
+*.parquet
+*.duckdb
+*.duckdb.wal
+data/
+
+# Python environments
+.venv/
+.venv-statistics/
+__pycache__/
+
+# Secrets
+.env
+.env.*
+*.key
+
+# Local-only Claude Code settings
+.claude/settings.local.json
+
+.DS_Store
+
+# Analysis outputs are derived from private data: never commit
+outputs/

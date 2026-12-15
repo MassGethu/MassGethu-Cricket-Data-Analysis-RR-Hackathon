@@ -1,0 +1,269 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pressure Performers S2</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* Layout: sticky tab bar over a single reading column of cards; charts and tables scroll inside their own boxes. */
+:root{--bg:#f6f6f3;--surface:#fcfcfb;--ink:#141413;--ink2:#52514e;--muted:#6b6a65;--line:#e1e0d9;--accent:#1c5cab;--soft:#e4eefb;
+--s1:#2a78d6;--s2:#eb6834;--s3:#1baf7a;--s4:#eda100;--old:#a9a79f;--warn:#fab219;--crit:#d03b3b;
+--font:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d0d0d;--surface:#1a1a19;--ink:#f0efec;--ink2:#c3c2b7;--muted:#9a988f;--line:#2c2c2a;--accent:#6da7ec;--soft:#16263b;--s1:#3987e5;--s2:#d95926;--s3:#199e70;--s4:#c98500;--old:#6b6a65;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0d0d0d;--surface:#1a1a19;--ink:#f0efec;--ink2:#c3c2b7;--muted:#9a988f;--line:#2c2c2a;--accent:#6da7ec;--soft:#16263b;--s1:#3987e5;--s2:#d95926;--s3:#199e70;--s4:#c98500;--old:#6b6a65;color-scheme:dark}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{background:var(--bg);color:var(--ink);font:15px/1.55 var(--font);margin:0}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--surface)}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--surface);border-bottom:1px solid var(--line);padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.hrow{display:flex;gap:12px;align-items:center;justify-content:space-between;padding-block:10px 4px}
+@media (max-width:640px){h1 .sub{display:none}}
+h1{font-size:17px;margin:0;line-height:1.3;text-wrap:balance}
+.tabs{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
+.tabs button{all:unset;cursor:pointer;padding:8px 12px;white-space:nowrap;color:var(--ink2);border-bottom:2px solid transparent;font-size:14px}
+.tabs button[aria-selected="true"]{color:var(--ink);border-color:var(--accent);font-weight:600}
+.tabs button:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+main{max-width:1180px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:20px 40px}
+section[role=tabpanel]{display:grid;gap:20px}
+h2{font-size:22px;margin:0;text-wrap:balance}h3{font-size:16px;margin:0 0 4px;text-wrap:balance}
+p{margin:0;max-width:72ch}.lede{color:var(--ink2)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px;min-width:0;display:grid;gap:10px;align-content:start}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:20px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.kpi{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px}
+.kpi b{display:block;font-size:24px;font-variant-numeric:tabular-nums}.kpi span{color:var(--ink2);font-size:13px}
+.howto{font-size:13px;color:var(--ink2)}.howto b{color:var(--ink)}
+.plot{width:100%;min-height:320px}
+.tbl{overflow-x:auto;max-width:100%}
+table{border-collapse:collapse;width:100%;font-size:13.5px;font-variant-numeric:tabular-nums}
+th,td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{position:sticky;top:0;background:var(--surface);font-weight:600;white-space:nowrap}
+th button{all:unset;cursor:pointer}th button::after{content:" ↕";color:var(--muted)}
+td.n,th.n{text-align:right}
+tr.click{cursor:pointer}tr.click:hover,tr.sel{background:var(--soft)}
+.pill{display:inline-block;padding:1px 8px;border-radius:99px;font-size:12px;border:1px solid var(--line);white-space:nowrap}
+.pill.acc{border-color:var(--accent);color:var(--accent)}.pill.warn::before{content:"⚑ ";color:var(--warn)}
+.pill.Accepted{background:var(--soft)}.pill.Rejected{color:var(--muted)}
+.lists{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:20px}
+ol.picks{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+ol.picks li{display:grid;grid-template-columns:28px 1fr auto;gap:4px 10px;align-items:baseline;padding:10px 12px;background:var(--surface);border:1px solid var(--line);border-radius:8px}
+ol.picks .pos{font-weight:700;color:var(--accent);font-variant-numeric:tabular-nums}
+ol.picks .meta{grid-column:2/4;font-size:12.5px;color:var(--ink2)}
+ol.picks .note{grid-column:2/4;font-size:12.5px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.seg button{all:unset;cursor:pointer;padding:6px 12px;font-size:13px}.seg button[aria-pressed="true"]{background:var(--accent);color:var(--surface)}
+.controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+input[type=search],select{font:inherit;padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink)}
+.callout{border-left:3px solid var(--accent);padding:10px 14px;background:var(--soft);border-radius:0 8px 8px 0}
+.formula{font-family:ui-monospace,Menlo,monospace;background:var(--bg);padding:10px 12px;border-radius:8px;overflow-x:auto;font-size:14px}
+.explore{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:20px;align-items:start}
+@media (max-width:900px){.explore{grid-template-columns:1fr}}
+.bar{height:8px;background:var(--line);border-radius:4px;overflow:hidden}.bar i{display:block;height:100%;background:var(--s1);border-radius:4px}
+.prow{display:grid;grid-template-columns:minmax(0,1fr) 120px 40px;gap:8px;align-items:center;font-size:13px}
+.svgwrap{overflow-x:auto}.svgwrap svg{min-width:760px;width:100%;height:auto}
+svg .node rect{fill:var(--surface);stroke:var(--line)}svg .node text{fill:var(--ink);font:13px var(--font)}svg .node:hover rect{stroke:var(--accent)}
+svg .arrow{stroke:var(--muted);fill:none;stroke-width:1.5}
+footer{color:var(--muted);font-size:12.5px;padding-block:20px;text-align:center}
+#theme{all:unset;cursor:pointer;border:1px solid var(--line);border-radius:8px;padding:4px 10px;font-size:13px}
+ul{margin:0;padding-left:20px}li{margin:2px 0}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<header>
+  <div class="hrow"><h1>Who performs under pressure?<span class="sub"> SupeRR Selector S2: methodology &amp; rankings</span></h1><button id="theme" type="button">Theme</button></div>
+  <nav class="tabs" role="tablist" id="tabs"></nav>
+</header>
+<main id="main"></main>
+<footer id="foot"></footer>
+<script>/*__PLOTLY__*/</script>
+<script>
+const D=/*__DATA__*/null;
+const TABS=[["overview","Overview"],["data","Data & cleaning"],["pressure","Defining pressure"],["performance","Measuring performance"],["validation","Validation"],["rankings","Rankings explorer"],["picks","Final picks"],["limitations","Limitations"]];
+const $=(s,e=document)=>e.querySelector(s);
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const f=(v,d=1)=>v==null||Number.isNaN(v)?"—":(typeof v==="number"?v.toLocaleString(undefined,{minimumFractionDigits:d,maximumFractionDigits:d}):esc(v));
+const css=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+const root=document.documentElement;
+try{const t=localStorage.getItem("rr-theme");if(t)root.dataset.theme=t}catch(e){}
+const dark=()=>root.dataset.theme?root.dataset.theme==="dark":matchMedia("(prefers-color-scheme: dark)").matches;
+$("#theme").onclick=()=>{root.dataset.theme=dark()?"light":"dark";try{localStorage.setItem("rr-theme",root.dataset.theme)}catch(e){}redraw()};
+matchMedia("(prefers-color-scheme: dark)").addEventListener("change",redraw);
+
+/* ---------- charts ---------- */
+const CH={};const drawn=new Set();
+function layout(l){const ink=css("--ink2"),grid=css("--line");return Object.assign({paper_bgcolor:"rgba(0,0,0,0)",plot_bgcolor:"rgba(0,0,0,0)",font:{family:css("--font"),color:ink,size:12},margin:{l:56,r:16,t:10,b:48},hoverlabel:{bgcolor:css("--surface"),bordercolor:grid,font:{color:css("--ink")}},legend:{orientation:"h",y:-0.22},
+xaxis:Object.assign({gridcolor:grid,zerolinecolor:grid,linecolor:grid,automargin:true},l.xaxis||{}),yaxis:Object.assign({gridcolor:grid,zerolinecolor:grid,linecolor:grid,automargin:true},l.yaxis||{})},Object.fromEntries(Object.entries(l).filter(([k])=>k!=="xaxis"&&k!=="yaxis")))}
+function draw(id){const el=document.getElementById(id);if(!el||!CH[id]||el.offsetParent===null)return;const s=CH[id]();Plotly.react(el,s.data,layout(s.layout||{}),{displaylogo:false,responsive:true,displayModeBar:false});drawn.add(id)}
+function redraw(){Object.keys(CH).forEach(draw)}
+function chart(id,title,how,fn,h=340){CH[id]=fn;return `<figure class="card" style="margin:0"><h3>${title}</h3><div class="plot" id="${id}" style="min-height:${h}px"></div><p class="howto"><b>How to read this:</b> ${how}</p></figure>`}
+
+/* ---------- tables ---------- */
+function table(rows,cols,opt={}){const id="t"+Math.random().toString(36).slice(2);setTimeout(()=>{const el=document.getElementById(id);if(el)fill(el,rows,cols,opt)});return `<div class="tbl" id="${id}"></div>`}
+function fill(el,rows,cols,opt){let sk=opt.sort,dir=1;const render=()=>{let r=rows.slice();if(sk){r.sort((a,b)=>{const x=a[sk],y=b[sk];if(x==null)return 1;if(y==null)return -1;return (x>y?1:x<y?-1:0)*dir})}
+el.innerHTML=`<table><thead><tr>${cols.map(c=>`<th class="${c.n?"n":""}" scope="col"><button type="button" data-k="${c.k}">${c.l}</button></th>`).join("")}</tr></thead><tbody>${r.map(x=>`<tr class="${opt.onRow?"click":""}${opt.sel&&opt.sel(x)?" sel":""}" data-pid="${x.pid??""}">${cols.map(c=>`<td class="${c.n?"n":""}">${c.r?c.r(x):f(x[c.k],c.d??1)}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
+el.querySelectorAll("th button").forEach(b=>b.onclick=()=>{const k=b.dataset.k;dir=sk===k?-dir:1;sk=k;render()});
+if(opt.onRow)el.querySelectorAll("tbody tr").forEach((tr,i)=>tr.onclick=()=>opt.onRow(r[i]))};render()}
+
+/* ---------- tab content ---------- */
+const K=D.kpi,P=D.pressure,PF=D.perf,V=D.validation,PL=D.players;
+const pct=v=>v==null?"—":Math.round(v)+"%";
+const C=()=>({s1:css("--s1"),s2:css("--s2"),s3:css("--s3"),s4:css("--s4"),old:css("--old"),ink:css("--ink"),warn:css("--warn")});
+
+function overview(){
+ const k=[[K.balls.toLocaleString(),`balls analysed (${K.supplied_balls.toLocaleString()} supplied + ${K.recovered_balls} recovered super-over balls)`],[K.matches,"matches with balls"],
+ [`${K.split_matches.IPL} / ${K.split_matches.T20I} / ${K.split_matches["A-team"]}`,"IPL / T20I / A-team matches"],[`${K.pool_bat} / ${K.pool_bowl}`,"main pools: batters / bowlers"],[`${K.watch_bat} / ${K.watch_bowl}`,"watch-list players added (10+ matches)"]];
+ const card=(c)=>`<li><span class="pos">${c.pos}</span><b>${esc(c.name)}</b><span class="pill">${esc(c.country)}</span>
+ <span class="meta">Score ${f(c.score,3)} (score rank ${c.score_rank}) · 90% rank range ${c.rank_range_90} · in top 10 in ${pct(c.top10_pct)} of reshuffles</span>
+ ${c.override?`<span class="note"><span class="pill acc">Judgment override</span> ${esc(c.override.reason)}</span>`:""}${c.flag?`<span class="note"><span class="pill warn">Flag</span> ${esc(c.flag)}</span>`:""}</li>`;
+ const nodes=[["Data","data"],["Clean","data"],["Match state","data"],["Win probability","pressure"],["Leverage","pressure"],["Pressure weight","pressure","+5 rules, cap 15"],["Ball value / WPA","performance"],["F per match","performance"],["Shrinkage","performance","+10% bounce-back (bowlers)"],["Rank","rankings"],["Checks","validation"],["Final picks","picks"]];
+ const W=150,H=56,G=14;let svg=`<svg viewBox="0 0 ${6*(W+G)} 190" role="img" aria-label="Method pipeline"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0L10,5L0,10z" fill="currentColor"/></marker></defs>`;
+ nodes.forEach((n,i)=>{const row=i<6?0:1,col=row?11-i:i,x=col*(W+G)+4,y=row*110+10;
+ svg+=`<a href="#${n[1]}" class="node"><rect x="${x}" y="${y}" width="${W-8}" height="${H}" rx="8"/><text x="${x+(W-8)/2}" y="${y+(n[2]?24:33)}" text-anchor="middle" font-weight="600">${n[0]}</text>${n[2]?`<text x="${x+(W-8)/2}" y="${y+42}" text-anchor="middle" font-size="11">${n[2]}</text>`:""}</a>`;
+ if(i<11){if(i===5)svg+=`<path class="arrow" style="color:var(--muted)" marker-end="url(#ah)" d="M${x+(W-8)/2} ${y+H} V ${y+H+50}"/>`;else if(row===0)svg+=`<path class="arrow" style="color:var(--muted)" marker-end="url(#ah)" d="M${x+W-8} ${y+H/2} H ${x+W+G-2}"/>`;else svg+=`<path class="arrow" style="color:var(--muted)" marker-end="url(#ah)" d="M${x} ${y+H/2} H ${x-G-6}"/>`}});
+ svg+="</svg>";
+ return `<h2>The final top 10s and how we got there</h2><p class="lede">The brief: rank the top 10 T20 batters and bowlers who perform best under pressure, using the supplied data. Pressure is defined by how much a ball can swing the result; performance is the win probability a player adds on those balls.</p>
+ <div class="kpis">${k.map(x=>`<div class="kpi"><b>${x[0]}</b><span>${x[1]}</span></div>`).join("")}</div>
+ <div class="lists"><div class="card"><h3>Batters (as submitted)</h3><ol class="picks">${D.submitted.batters.map(card).join("")}</ol></div><div class="card"><h3>Bowlers (as submitted)</h3><ol class="picks">${D.submitted.bowlers.map(card).join("")}</ol></div></div>
+ <div class="card"><h3>The method, step by step</h3><p class="howto">Click a step to open the tab that explains it.</p><div class="svgwrap">${svg}</div></div>`}
+
+function data(){const d=D.data;return `<h2>The data and what we cleaned</h2><p class="lede">Six supplied CSVs: IPL 2022–2026, T20Is 2022–2026 and two A-team events. ball_by_ball.csv has ${d.supplied_rows.toLocaleString()} rows; the analysis table adds ${d.external_rows} recovered super-over balls (${d.analysis_rows.toLocaleString()} in all). ${d.matches_csv} matches are listed; ${d.matches_with_balls} have balls.</p>
+ <div class="card"><h3>Sources</h3>${table(d.sources,[{k:"ctype",l:"Type"},{k:"competitions",l:"Competitions",n:1,d:0},{k:"matches",l:"Matches",n:1,d:0},{k:"balls",l:"Balls",n:1,d:0},{k:"years",l:"Years"}])}</div>
+ <div class="card"><h3>Data issues found and how we handled them</h3>${table(d.issues,[{k:"issue",l:"Issue"},{k:"affected",l:"Affected"},{k:"id",l:"Decision"},{k:"handling",l:"Handling"}])}</div>
+ <div class="callout"><b>External data rule (P6):</b> outside data (Cricsheet) is used only to validate, never to rank. Two exceptions: E1 true debut dates, and E2 the two recovered super overs. Cricsheet withholds Afghanistan matches since Nov 2024; that affects validation only, since the supplied data has them.</div>`}
+
+let hmInn="2";
+function pressure(){const ex=P.example;
+ CH.calib=()=>{const c=C();const tr=(k,n,col)=>({x:P.calibration[k].map(r=>r.predicted),y:P.calibration[k].map(r=>r.actual),name:n,mode:"lines+markers",line:{color:col,width:2},marker:{size:8},hovertemplate:"Predicted %{x:.0%}<br>Actual %{y:.0%}<extra>"+n+"</extra>"});return{data:[{x:[0,1],y:[0,1],mode:"lines",line:{color:c.old,dash:"dot",width:1},name:"Perfect",hoverinfo:"skip"},tr("1","First innings",c.s1),tr("2","Chase",c.s2)],layout:{xaxis:{title:"Predicted win chance",tickformat:".0%"},yaxis:{title:"Actual win rate",tickformat:".0%"}}}};
+ CH.heat=()=>{const rows=P.heatmap[hmInn];const z=[...Array(10)].map(()=>Array(20).fill(null)),n=[...Array(10)].map(()=>Array(20).fill(0));rows.forEach(r=>{if(r.n>=30){z[r.wkts][r.over-1]=r.w;n[r.wkts][r.over-1]=r.n}});
+  const sc=dark()?[[0,"#104281"],[.5,"#3987e5"],[1,"#cde2fb"]]:[[0,"#cde2fb"],[.5,"#3987e5"],[1,"#0d366b"]];
+  return{data:[{type:"heatmap",z,customdata:n,x:[...Array(20)].map((_,i)=>i+1),y:[...Array(10)].map((_,i)=>i),zmin:0,zmax:4,colorscale:sc,colorbar:{title:"Weight",ticksuffix:""},hovertemplate:"Over %{x}, %{y} down<br>Avg weight %{z:.2f}<br>%{customdata} balls<extra></extra>"}],layout:{xaxis:{title:"Over",dtick:1},yaxis:{title:"Wickets down",dtick:1}}}};
+ CH.rules=()=>{const c=C();return{data:[{type:"bar",orientation:"h",y:P.rules.map(r=>r.rule),x:P.rules.map(r=>r.pct_weight_added),customdata:P.rules.map(r=>r.changed),marker:{color:c.s1},hovertemplate:"%{y}<br>%{customdata:,} balls changed<br>%{x:.2f}% of weight added<extra></extra>"}],layout:{margin:{l:10,r:16,t:10,b:48},xaxis:{title:"Share of all pressure weight added (%)"},yaxis:{autorange:"reversed"}}}};
+ CH.donut=()=>{const c=C();const k=Object.keys(P.share);return{data:[{type:"pie",hole:.6,labels:k,values:k.map(x=>P.share[x]),marker:{colors:[c.s2,c.s1,c.s3],line:{color:css("--surface"),width:2}},sort:false,hovertemplate:"%{label}: %{value}%<extra></extra>",textinfo:"label+percent"}],layout:{showlegend:false,margin:{l:10,r:10,t:10,b:10}}}};
+ CH.conc=()=>{const c=C(),q=P.concentration;return{data:[{type:"bar",name:"Share of balls",x:["Batters","Bowlers"],y:[q.bat.pct_balls,q.bowl.pct_balls],marker:{color:c.old},hovertemplate:"%{x}: %{y}% of balls<extra></extra>"},{type:"bar",name:"Share of F (absolute)",x:["Batters","Bowlers"],y:[q.bat.pct_F,q.bowl.pct_F],marker:{color:c.s1},hovertemplate:"%{x}: %{y}% of F<extra></extra>"}],layout:{barmode:"group",yaxis:{title:"%",range:[0,50]}}}};
+ const q=P.concentration;
+ return `<h2>Defining pressure</h2><p class="lede">We first tested which situations actually change how players perform (within the same player), then built a win-probability model so every ball gets a measure of how much it can swing the match.</p>
+ <div class="card"><h3>Candidate pressure situations (P7)</h3><p class="howto">Effects are within-player: each player compared with their own normal at that point of the innings. Runs are per 100 balls; dots and wickets in percentage points.</p>${table(P.candidates,[{k:"situation",l:"Situation"},{k:"class",l:"Verdict",r:x=>`<span class="pill ${x.class}">${x.class}</span>`},{k:"balls",l:"Balls",n:1,d:0},{k:"within_runs_x100",l:"Runs Δ",n:1},{k:"within_dot_pct",l:"Dot % Δ",n:1},{k:"within_wkt_pct",l:"Wicket % Δ",n:1}],{sort:"class"})}</div>
+ <div class="grid2"><div class="card"><h3>Win-probability model quality (out of sample)</h3><p class="howto">Log loss and Brier: lower is better. AUC: 0.5 is guessing, 1 is perfect. "Last 12 balls" scores only the final two overs. Rows for the supplied-balls-only fit are identical and left out.</p>${table(P.wp_cv.filter(r=>!/supplied balls only/.test(r.model)),[{k:"innings",l:"Innings"},{k:"model",l:"Model"},{k:"log_loss",l:"Log loss",n:1,d:3},{k:"brier",l:"Brier",n:1,d:3},{k:"auc",l:"AUC",n:1,d:2}])}</div>
+ ${chart("calib","The model's win chances match reality in both innings","Points near the dotted line mean a predicted 70% chance wins about 70% of the time.",CH.calib)}</div>
+ <div class="card"><div class="controls"><h3 style="margin:0">Pressure builds late in chases, especially with wickets down</h3><span class="seg" id="hmseg"><button type="button" data-v="1" aria-pressed="false">First innings</button><button type="button" data-v="2" aria-pressed="true">Chase</button></span></div><div class="plot" id="heat"></div><p class="howto"><b>How to read this:</b> each cell is the average pressure weight (1 = an average ball) by over and wickets down. Darker = more pressure. Cells with fewer than 30 balls are blank; colours stop at 4.</p></div>
+ <div class="grid2">${chart("rules","No cricket rule adds more than 2% of the total weight","Leverage does most of the work; the five rules nudge specific situations (knockouts ×1.5, debut batter ×1.5, powerplay-dot floors, debut-bowler floor). Boosts are not stacked.",CH.rules,280)}
+ ${chart("donut",`Chases carry ${Math.round(P.share.Chase)}% of batting pressure`,"Share of all batting pressure weight by innings type.",CH.donut,280)}</div>
+ <div class="grid2">${chart("conc",`About 1 in 6 balls carries about 40% of F`,`Pressure balls (weight ≥ 1.5) are ${q.bat.pct_balls}% of batting balls and carry ${q.bat.pct_F}% of batting F (absolute); for bowlers ${q.bowl.pct_balls}% and ${q.bowl.pct_F}%.`,CH.conc,280)}
+ <div class="card"><h3>Why the weight is capped at 15 (P15)</h3><p>The largest raw weight is ${P.cap.max_weight}: one knockout last ball, about 50 times an ordinary ball. Without a cap, one ball could decide a player's rating. Only ${P.cap.balls_over_cap} balls (${P.cap.pct_balls}%) are above ${P.cap.cap}, so the cap trims outliers and changes nothing else. Over number counts only through leverage (P8).</p></div></div>`}
+
+let shrinkN=30;
+function performance(){const ex=P.example,dl=PF.delta,S=PF.shrink;
+ CH.methods=()=>{const c=C(),m=PF.methods;const lab=x=>x.method.replace(/_/g," ").replace(" %","%");return{data:[{type:"bar",name:"Batters",x:m.batters.map(lab),y:m.batters.map(r=>r.full_length),marker:{color:c.s1}},{type:"bar",name:"Bowlers",x:m.bowlers.map(lab),y:m.bowlers.map(r=>r.full_length),marker:{color:c.s2}},{type:"bar",name:"Batters",x:["delta (clutch vs own normal)"],y:[dl.batters.delta_full],marker:{color:c.s1},showlegend:false},{type:"bar",name:"Bowlers",x:["delta (clutch vs own normal)"],y:[dl.bowlers.delta_full],marker:{color:c.s2},showlegend:false}],layout:{barmode:"group",yaxis:{title:"Repeatability (full-length)"},xaxis:{tickangle:-30}}}};
+ CH.blends=()=>{const c=C(),b=PF.blends;return{data:[{type:"bar",name:"Batters",x:b.map(r=>r.method),y:b.map(r=>r.bat_rel),marker:{color:c.s1}},{type:"bar",name:"Bowlers",x:b.map(r=>r.method),y:b.map(r=>r.bowl_rel),marker:{color:c.s2}}],layout:{barmode:"group",yaxis:{title:"Repeatability"}}}};
+ CH.clutch=()=>{const c=C(),k=["normal","pressure","delta"];return{data:[{type:"bar",name:"Batters",x:k,y:k.map(x=>dl.batters.spread[x][0]),marker:{color:c.s1}},{type:"bar",name:"Bowlers",x:k,y:k.map(x=>dl.bowlers.spread[x][0]),marker:{color:c.s2}}],layout:{barmode:"group",yaxis:{title:"True-skill spread (runs per 100 balls)"}}}};
+ CH.shrink=()=>{const c=C(),xs=[...Array(146)].map((_,i)=>i+5);const tr=(s)=>xs.map(n=>{const t=s.tau/(s.tau+s.median_var/n);return 1-s.strength*(1-t)});
+  return{data:[{x:xs,y:tr(S.batters),name:"Batters (half strength)",line:{color:c.s1,width:2},hovertemplate:"%{x} matches: %{y:.0%} trusted<extra>Batters</extra>"},{x:xs,y:tr(S.bowlers),name:"Bowlers (full strength)",line:{color:c.s2,width:2},hovertemplate:"%{x} matches: %{y:.0%} trusted<extra>Bowlers</extra>"}],layout:{yaxis:{title:"Share of F trusted",tickformat:".0%",range:[0,1]},xaxis:{title:"Matches played"},shapes:[{type:"line",x0:shrinkN,x1:shrinkN,y0:0,y1:1,line:{color:c.old,dash:"dot"}}]}}};
+ return `<h2>Measuring performance</h2>
+ <div class="card"><h3>The F score</h3><div class="formula">F per match = Σ over the player's balls of 100 × WPA × min(pressure weight, 15) ÷ LI</div>
+ <p><b>WPA</b> (win-probability added) is how much the batting side's win chance moved on the ball; bowlers get the opposite sign. <b>LI</b> (leverage index) is how much a ball can swing the result compared with an average ball. Leverage is already inside WPA, so we multiply by weight ÷ LI: the cricket rules adjust leverage without counting it twice. Regular innings only; no-result matches excluded.</p>
+ <h3>Worked example: one real ball</h3>${table([{a:"Player / match",b:`${ex.player}, ${ex.comp}, ${ex.date}`},{a:"Situation",b:`Over ${ex.over}.${ex.ball}, ${ex.score} chasing ${ex.target}, ${ex.balls_left} balls left`},{a:"Outcome",b:`${ex.runs} runs${ex.six?" (six)":ex.four?" (four)":""}`},{a:"Win chance before → after",b:`${Math.round(ex.wp_before*100)}% → ${Math.round(ex.wp_after*100)}%  (WPA ${ex.wpa})`},{a:"Leverage (LI) / pressure weight",b:`${ex.li} / ${ex.pw} → rule boost ${ex.boost}`},{a:"Contribution to F",b:`100 × ${ex.wpa} × ${ex.boost} = ${ex.contrib}`},{a:"His F for the whole match",b:ex.match_F}],[{k:"a",l:"Step"},{k:"b",l:"Value"}])}</div>
+ <div class="grid2">${chart("methods","F is the most repeatable single method; delta is noise","Repeatability = how well a player's score in one half of his matches predicts the other half (higher = more skill, less luck). From the method comparison (02_ranking_options, 01_ratings).",CH.methods,360)}
+ ${chart("blends","Every blend is less repeatable than F alone","Blends of F with consistency (D) and pressure level (A) all lose repeatability, so F alone ranks; D and the others are shown as columns (P19, P19b).",CH.blends,360)}</div>
+ <div class="grid2">${chart("clutch","Is clutch real? Players differ under pressure, not in their extra under pressure","True-skill spread after removing luck. Normal and pressure performance vary a lot between players; delta (pressure minus own normal) has almost none, and its median shrinkage trust is "+dl.batters.trust.delta.toFixed(2)+". Pressure changes how players play, but who does extra well under pressure does not repeat, so we rank pressure performance itself.",CH.clutch,320)}
+ <div class="card"><h3>Clarity markers: shown, not scored</h3><p class="howto">A cricketer's idea (P23): pressure affects clarity, not skill. Only the batters' risky-shot choice (B1) repeats as an individual trait.</p>${table(PF.clarity,[{k:"marker",l:"Marker"},{k:"effect",l:"Pressure effect",n:1,d:2},{k:"repeat",l:"Repeatability",n:1,d:2},{k:"repeat_range",l:"5–95% range"}])}
+ <h3>Bounce-back (bowlers, 10%)</h3><p>Runs above expected on the rest of an over after conceding a boundary, minus the bowler's own normal. It gets 10% of the bowler score; z-scores clipped at ±3 (P14d, P14e).</p></div></div>
+ <div class="card"><h3>Shrinkage: how much of a player's F we trust</h3><p>Small samples are noisy, so each F is pulled towards the pool average. trust = τ ÷ (τ + variance ÷ matches), using τ = ${S.batters.tau} (batters, last 4 years) and ${S.bowlers.tau} (bowlers) and the median player's match-to-match variance. Batters use half strength.</p>
+ <div class="controls"><label for="shrinkN">Matches played: <b id="shrinkV">${shrinkN}</b></label><input id="shrinkN" type="range" min="5" max="150" value="${shrinkN}" style="flex:1;min-width:160px"></div><p id="shrinkTxt"></p>
+ <div class="plot" id="shrink"></div><p class="howto"><b>How to read this:</b> the more matches, the more of a player's own F is kept; the rest is replaced by the pool average. Move the slider to see the trusted share. Bowlers are shrunk harder because their F varies more from match to match relative to the real differences between bowlers.</p></div>`}
+function shrinkText(){const S=PF.shrink;const t=s=>{const x=s.tau/(s.tau+s.median_var/shrinkN);return 1-s.strength*(1-x)};$("#shrinkV").textContent=shrinkN;$("#shrinkTxt").textContent=`With ${shrinkN} matches, a typical batter's F is ${Math.round(t(S.batters)*100)}% trusted and a typical bowler's ${Math.round(t(S.bowlers)*100)}%.`}
+
+let valRole="batters";
+function validation(){
+ CH.ovn=()=>{const c=C(),r=V.old_new[valRole].filter(x=>!/found|kept/.test(x.test));return{data:[{type:"bar",name:"Old",x:r.map(x=>x.test),y:r.map(x=>x.old),marker:{color:c.old}},{type:"bar",name:"New (submitted)",x:r.map(x=>x.test),y:r.map(x=>x.new),marker:{color:c.s1}}],layout:{barmode:"group",yaxis:{title:"Correlation"}}}};
+ CH.win=()=>{const c=C();return{data:["batters","bowlers"].map((k,i)=>({type:"bar",name:k[0].toUpperCase()+k.slice(1),x:V.window[k].map(r=>r.version),y:V.window[k].map(r=>r.repeat),marker:{color:i?c.s2:c.s1}})),layout:{barmode:"group",yaxis:{title:"Repeatability"},xaxis:{tickangle:-25}}}};
+ const cat=role=>()=>{const c=C(),t=PL[role].top,sub=D.submitted[role].map(x=>x.name);const lo=t.map(r=>+r.rank_range_90.split("-")[0]),hi=t.map(r=>+r.rank_range_90.split("-")[1]);
+  const pick=t.filter(r=>sub.includes(r.name)&&r.final_rank>10),drop=t.filter(r=>!sub.includes(r.name)&&r.final_rank<=10),fl=t.filter(r=>r.flag_note);
+  return{data:[{x:t.map(r=>r.final_rank),y:t.map(r=>r.name),error_x:{type:"data",symmetric:false,array:t.map((r,i)=>hi[i]-r.final_rank),arrayminus:t.map((r,i)=>r.final_rank-lo[i]),color:c.old,thickness:2,width:0},mode:"markers",marker:{color:c.s1,size:9},name:"Score rank and 90% range",customdata:t.map(r=>[r.rank_range_90,r.top10_pct]),hovertemplate:"%{y}: rank %{x}<br>90% range %{customdata[0]}<br>top 10 in %{customdata[1]}% of reshuffles<extra></extra>"},
+  {x:pick.map(r=>r.final_rank),y:pick.map(r=>r.name),mode:"markers",marker:{symbol:"diamond",size:13,color:c.s2},name:"Picked by judgment",hoverinfo:"skip"},{x:drop.map(r=>r.final_rank),y:drop.map(r=>r.name),mode:"markers",marker:{symbol:"x",size:12,color:c.ink},name:"Dropped by judgment",hoverinfo:"skip"},{x:fl.map(r=>r.final_rank),y:fl.map(r=>r.name),mode:"markers",marker:{symbol:"circle-open",size:16,color:c.warn,line:{width:2}},name:"Flagged",hoverinfo:"skip"}],
+  layout:{yaxis:{autorange:"reversed",type:"category"},xaxis:{title:"Rank (combined pool)",type:"log",tickvals:[1,2,5,10,20,50,100,200]},shapes:[{type:"rect",xref:"paper",x0:0,x1:1,y0:-.5,y1:9.5,fillcolor:c.s1,opacity:.07,line:{width:0}}],margin:{l:10,r:16,t:10,b:60}}}};
+ CH.catb=cat("batters");CH.catw=cat("bowlers");
+ const rel=r=>table(V.reliability[r],[{k:"test",l:"Test"},{k:"final",l:"Old final",n:1,d:2},{k:"F",l:"F",n:1,d:2},{k:"D",l:"D",n:1,d:2},{k:"A",l:"A",n:1,d:2},{k:"E",l:"E",n:1,d:2}]);
+ return `<h2>Validation</h2><div class="callout"><b>Exact order within a top 10 is uncertain; ranges matter more than positions.</b> The past top 10 finds only 1–3 of the future top 10 under any method we tried.</div>
+ <div class="card"><div class="controls"><h3 style="margin:0">The submitted scores beat the old ones on most repeatability tests (T32)</h3><span class="seg" id="valseg"><button type="button" data-v="batters" aria-pressed="true">Batters</button><button type="button" data-v="bowlers" aria-pressed="false">Bowlers</button></span></div><div class="plot" id="ovn"></div><p class="howto"><b>How to read this:</b> higher = the score repeats better on unseen halves of the data or predicts later seasons better. Values are from old_vs_new_detail.csv / 15_old_vs_new.md.</p><div id="ovntbl"></div></div>
+ ${chart("win","Last-4-years and shrunk versions repeat best (T31)","Repeatability of six versions of the score, for both roles.",CH.win,360)}
+ <div class="grid2"><div class="card"><h3>Reliability tests, batters (T21)</h3>${rel("batters")}</div><div class="card"><h3>Reliability tests, bowlers (T21)</h3>${rel("bowlers")}</div></div>
+ ${chart("catb","Batters: only Sooryavanshi is a near-certain top 10","Dot = score rank in the combined pool; bar = 90% rank range across 300 whole-match reshuffles (bootstrap). Shaded band = top 10. Log scale.",CH.catb,620)}
+ ${chart("catw","Bowlers: ranges overlap heavily, so judgment calls are defensible","Diamonds were picked by judgment, crosses dropped; open rings carry a flag.",CH.catw,620)}`}
+function ovnTable(){const el=$("#ovntbl");if(el)fill(el,V.old_new[valRole],[{k:"test",l:"Test"},{k:"old",l:"Old",n:1,d:3},{k:"new",l:"New",n:1,d:3},{k:"better",l:"Better"}],{})}
+
+/* ---------- explorer ---------- */
+const EX={role:"batters",list:"top",q:"",sel:null,cmp:new Set()};
+const COLS={batters:[{k:"final_rank",l:"Rank",n:1,d:0},{k:"name",l:"Player"},{k:"score",l:"Score",n:1,d:3},{k:"matches",l:"Matches",n:1,d:0},{k:"rank_range_90",l:"90% range"},{k:"top10_pct",l:"Top-10 %",n:1,d:0},{k:"press_SR_4y",l:"Pressure SR",n:1},{k:"press_balls_per_out_4y",l:"Pressure balls/out",n:1},{k:"opp_model_rank",l:"Opp-adj rank",n:1,d:0},{k:"flagtxt",l:"Flags",r:x=>x.flagtxt?`<span class="pill warn" title="${esc(x.flagtxt)}">Flag</span>`:""}],
+ bowlers:[{k:"final_rank",l:"Rank",n:1,d:0},{k:"name",l:"Player"},{k:"score",l:"Score",n:1,d:3},{k:"matches",l:"Matches",n:1,d:0},{k:"rank_range_90",l:"90% range"},{k:"top10_pct",l:"Top-10 %",n:1,d:0},{k:"press_economy",l:"Pressure econ",n:1,d:2},{k:"press_dot_%",l:"Pressure dot %",n:1},{k:"bounce_back",l:"Bounce-back",n:1},{k:"opp_model_rank",l:"Opp-adj rank",n:1,d:0},{k:"flagtxt",l:"Flags",r:x=>x.flagtxt?`<span class="pill warn" title="${esc(x.flagtxt)}">Flag</span>`:""}]};
+function exRows(){let r=PL[EX.role][EX.list==="top"?"top":EX.list].map(x=>Object.assign({},x));
+ if(EX.list==="pool")r.forEach(x=>x.score=EX.role==="batters"?x.shrunk:x.main_score);
+ r.forEach(x=>x.flagtxt=x.flag_note||x.flags||"");if(EX.q)r=r.filter(x=>x.name.toLowerCase().includes(EX.q));return r}
+function exRender(){const cols=[{k:"cmp",l:"Compare",r:x=>`<input type="checkbox" aria-label="Compare ${esc(x.name)}" data-c="${x.pid}" ${EX.cmp.has(x.pid)?"checked":""}>`}].concat(COLS[EX.role]);
+ const el=$("#extbl");fill(el,exRows(),cols,{onRow:x=>{EX.sel=x;panel()},sel:x=>EX.sel&&x.pid===EX.sel.pid});
+ el.addEventListener("click",e=>{const cb=e.target.closest("input[data-c]");if(!cb)return;e.stopPropagation();const id=+cb.dataset.c;cb.checked?EX.cmp.add(id):EX.cmp.delete(id);if(EX.cmp.size>4){EX.cmp.delete(id);cb.checked=false}cmpDraw()},true);
+ $("#exnote").textContent=EX.list==="top"?"Final rank = rank in the combined pool (main + watch-list players with 10+ matches), from final_top10. Ranges from 300 whole-match reshuffles.":EX.list==="pool"?"Final rank = main-pool rank from the pick tables (162 / 180). Score = half-shrunk F (batters) or 90% shrunk F + 10% bounce-back (bowlers). Ranges here come from player-half reshuffles.":"Watch-list: 100–249 balls, active 2025/26, half-strength shrinkage. Rank within the watch-list."}
+function findP(pid){const R=PL[EX.role];return R.top.concat(R.extra,R.pool,R.watch).find(x=>x.pid===pid)}
+function pbar(lab,v,p){return `<div class="prow"><span>${lab}: <b>${f(v,1)}</b></span><div class="bar"><i style="width:${p??0}%"></i></div><span>${p==null?"—":Math.round(p)}</span></div>`}
+function panel(){const x=EX.sel,el=$("#expanel");if(!x){el.innerHTML='<p class="howto">Click a player to see the detail.</p>';return}
+ const bat=EX.role==="batters";const m=bat?[["Strike rate (4y)","SR_4y"],["Pressure SR (4y)","press_SR_4y"],["Pressure balls per out","press_balls_per_out_4y"],["Pressure boundary %","press_boundary_%_4y"]]:[["Economy","economy"],["Pressure economy","press_economy"],["Pressure dot %","press_dot_%"],["Pressure balls per wicket","press_balls_per_wkt"]];
+ let s=`<h3>${esc(x.name)}</h3><p class="howto">${esc(x.country||"")} · ${x.matches??"—"} matches · 90% rank range ${x.rank_range_90??"—"}${x.label?" · "+esc(x.label):""}</p>`;
+ if(bat&&x.F_4y!=null)s+=`<p>F (last 4 years) <b>${f(x.F_4y,2)}</b> × trust ${f(x.trust,2)} → half-shrunk <b>${f(x.shrunk,2)}</b> (main-pool score)</p>`;
+ if(!bat&&x.part_F!=null)s+=`<p>Main-pool score <b>${f(x.main_score,3)}</b> = shrunk-F part <b>${f(x.part_F,3)}</b> + bounce-back part <b>${f(x.part_bounce,3)}</b></p>`;
+ s+=`<div><b>Percentile in the main pool</b> (100 = best)</div>`+m.map(([l,k])=>pbar(l,x[k],x[k+"_pctile"])).join("");
+ if(x.rank_without_best_1!=null)s+=`<p>Rank without his best 1 / 2 / 3 matches: <b>${x.rank_without_best_1} / ${x.rank_without_best_2} / ${x.rank_without_best_3}</b></p>`;
+ if(x.opp_strength_faced!=null)s+=`<p>Opponent strength faced: ${f(x.opp_strength_faced,2)} (${x.opp_pctile}th percentile of the pool; higher = tougher). Opponent-adjusted rank: ${f(x.opp_model_rank,0)}</p>`;
+ if(x.flagtxt||x.flag_note||x.flags)s+=`<p><span class="pill warn">Flag</span> ${esc(x.flag_note||x.flags)}</p>`;
+ if(x.seasons)s+=`<div class="plot" id="seas" style="min-height:220px"></div>`;
+ el.innerHTML=s;
+ if(x.seasons){const c=C(),a=D.seasons_avg[EX.role];Plotly.react("seas",[{x:x.seasons.map(r=>r.yr),y:x.seasons.map(r=>r.F),name:x.name,line:{color:c.s1,width:2},customdata:x.seasons.map(r=>r.m),hovertemplate:"%{x}: F %{y:.1f} (%{customdata} matches)<extra></extra>"},{x:a.map(r=>r.yr),y:a.map(r=>r.F),name:"All-player average",line:{color:c.old,width:2,dash:"dot"},hovertemplate:"%{x}: average %{y:.1f}<extra></extra>"}],layout({yaxis:{title:"F per match"},margin:{l:48,r:10,t:10,b:40}}),{displayModeBar:false,responsive:true})}}
+function cmpDraw(){const el=$("#cmp");const ps=[...EX.cmp].map(findP).filter(Boolean);if(ps.length<2){el.innerHTML='<p class="howto">Tick 2–4 players to compare them on the check metrics.</p>';return}
+ el.innerHTML='<div class="plot" id="cmpplot"></div>';const c=C(),cols=[c.s1,c.s2,c.s3,c.s4];
+ const m=EX.role==="batters"?[["SR (4y)","SR_4y_pctile"],["Pressure SR","press_SR_4y_pctile"],["Pressure balls/out","press_balls_per_out_4y_pctile"],["Pressure boundary %","press_boundary_%_4y_pctile"],["Opposition strength","opp_pctile"]]:[["Economy","economy_pctile"],["Pressure economy","press_economy_pctile"],["Pressure dot %","press_dot_%_pctile"],["Pressure balls/wkt","press_balls_per_wkt_pctile"],["Opposition strength","opp_pctile"]];
+ Plotly.react("cmpplot",ps.map((p,i)=>({type:"bar",name:p.name,x:m.map(z=>z[0]),y:m.map(z=>p[z[1]]),marker:{color:cols[i]},hovertemplate:"%{x}: %{y}th pct<extra>"+esc(p.name)+"</extra>"})),layout({barmode:"group",yaxis:{title:"Percentile (100 = best)",range:[0,100]}}),{displayModeBar:false,responsive:true})}
+function rankings(){return `<h2>Rankings explorer</h2>
+ <div class="card"><div class="controls"><span class="seg" id="exrole"><button type="button" data-v="batters" aria-pressed="true">Batters</button><button type="button" data-v="bowlers" aria-pressed="false">Bowlers</button></span>
+ <span class="seg" id="exlist"><button type="button" data-v="top" aria-pressed="true">Final top 25</button><button type="button" data-v="pool" aria-pressed="false">Full main pool</button><button type="button" data-v="watch" aria-pressed="false">Watch-list</button></span>
+ <input type="search" id="exq" placeholder="Search a player" aria-label="Search a player"><button type="button" id="preset" class="pill acc" style="cursor:pointer">Compare Taskin, Ellis, Krunal, Abrar</button></div><p class="howto" id="exnote"></p>
+ <div class="explore"><div class="tbl" id="extbl" style="max-height:620px"></div><div class="card" id="expanel"></div></div></div>
+ <div class="card"><h3>Compare mode</h3><div id="cmp"></div><p class="howto"><b>How to read this:</b> each bar is the player's percentile in the main pool on a check metric (100 = best; for opposition, 100 = toughest). Pressure stats are hidden below 60 pressure balls.</p></div>`}
+function rankInit(){const seg=(id,key)=>$(id).querySelectorAll("button").forEach(b=>b.onclick=()=>{EX[key]=b.dataset.v;$(id).querySelectorAll("button").forEach(z=>z.setAttribute("aria-pressed",z===b));if(key==="role"){EX.cmp.clear();EX.sel=null;panel();cmpDraw()}exRender()});
+ seg("#exrole","role");seg("#exlist","list");$("#exq").oninput=e=>{EX.q=e.target.value.toLowerCase();exRender()};
+ $("#preset").onclick=()=>{EX.role="bowlers";EX.sel=null;panel();$("#exrole").querySelectorAll("button").forEach(z=>z.setAttribute("aria-pressed",z.dataset.v==="bowlers"));const R=PL.bowlers,all=R.top.concat(R.extra);EX.cmp=new Set(["Taskin Ahmed","Nathan Ellis","Krunal Pandya","Abrar Ahmed"].map(n=>all.find(x=>x.name===n)?.pid).filter(Boolean));exRender();cmpDraw()};
+ exRender();panel();cmpDraw()}
+
+function picks(){const O=D.overrides,A=D.ashutosh;
+ CH.ash=()=>{const c=C();return{data:[{type:"bar",x:A.F.map((_,i)=>i+1),y:A.F,marker:{color:A.F.map((v,i)=>i?c.old:c.s2)},hovertemplate:"Match %{x} (best to worst): F %{y}<extra></extra>"}],layout:{xaxis:{title:"His matches, best to worst"},yaxis:{title:"F in the match"}}}};
+ CH.oppb=()=>{const c=C(),r=O.bat_opp;return{data:[{type:"bar",orientation:"h",y:r.map(x=>x.name),x:r.map(x=>x.avg_opp_strength),marker:{color:r.map(x=>x.name==="Phil Salt"?c.s2:c.old)},hovertemplate:"%{y}: %{x}<extra></extra>"}],layout:{xaxis:{title:"Average opposition strength"},yaxis:{autorange:"reversed"},margin:{l:10,r:16,t:10,b:48}}}};
+ CH.oppw=()=>{const c=C(),r=O.bowl_opp;return{data:[{type:"bar",orientation:"h",y:r.map(x=>x.name),x:r.map(x=>x["%_balls_vs_tough"]),marker:{color:r.map(x=>["Mujeeb Ur Rahman","Abrar Ahmed","Taskin Ahmed"].includes(x.name)?c.s2:c.old)},hovertemplate:"%{y}: %{x}% of balls vs tough batters<extra></extra>"}],layout:{xaxis:{title:"% of balls vs tough batters"},yaxis:{autorange:"reversed"},margin:{l:10,r:16,t:10,b:48}}}};
+ const lst=r=>table(D.submitted[r],[{k:"pos",l:"#",d:0},{k:"name",l:"Player"},{k:"score_rank",l:"Score rank",n:1,d:0},{k:"rank_range_90",l:"90% range"},{k:"top10_pct",l:"Top-10 %",n:1,d:0},{k:"note",l:"Note",r:x=>x.override?'<span class="pill acc">Judgment override</span>':x.flag?'<span class="pill warn">Flag</span>':""}]);
+ const chk=r=>table(PL[r].top.filter(x=>x.final_rank<=13),r==="batters"?[{k:"final_rank",l:"Rank",d:0},{k:"name",l:"Player"},{k:"press_SR_4y",l:"Pressure SR",n:1},{k:"press_SR_4y_pctile",l:"pct",n:1,d:0},{k:"rank_without_best_1",l:"w/o best 1",n:1,d:0},{k:"rank_without_best_3",l:"w/o best 3",n:1,d:0}]:[{k:"final_rank",l:"Rank",d:0},{k:"name",l:"Player"},{k:"press_economy",l:"Pressure econ",n:1,d:1},{k:"press_economy_pctile",l:"pct",n:1,d:0},{k:"rank_without_best_1",l:"w/o best 1",n:1,d:0},{k:"rank_without_best_3",l:"w/o best 3",n:1,d:0}]);
+ return `<h2>Final picks and judgment calls</h2><div class="grid2"><div class="card"><h3>Batters (submitted)</h3>${lst("batters")}</div><div class="card"><h3>Bowlers (submitted)</h3>${lst("bowlers")}</div></div>
+ <div class="card"><h3>Override 1: Taskin Ahmed → Nathan Ellis (opposition strength, T35)</h3>${table(O.taskin,[{k:"name",l:"Bowler"},{k:"final_rank",l:"Score rank",n:1,d:0},{k:"%_balls_vs_tough",l:"% balls vs tough",n:1,d:0},{k:"avg_opp_strength",l:"Avg opp strength",n:1,d:2},{k:"economy_vs_tough",l:"Econ vs tough",n:1},{k:"economy_vs_others",l:"Econ vs others",n:1},{k:"pressure_value_vs_tough",l:"Pressure value vs tough",n:1},{k:"pressure_value_vs_others",l:"vs others",n:1}])}<p class="howto">Value = rule-adjusted win % added per 100 pressure balls. Taskin's −168 against tough batters under pressure is the worst here; Ellis faced tough batters on 32% of balls.</p></div>
+ <div class="card"><h3>Override 2: Wanindu Hasaranga → Abrar Ahmed (pressure economy, T34)</h3>${table(O.hasaranga,[{k:"name",l:"Bowler"},{k:"final_rank",l:"Score rank",n:1,d:0},{k:"press_economy",l:"Pressure econ",n:1},{k:"press_economy_pctile",l:"pct",n:1,d:0},{k:"press_dot_%",l:"Pressure dot %",n:1},{k:"top10_in_resamples_%",l:"Top-10 %",n:1,d:0},{k:"rank_range_90",l:"90% range"}])}<p class="howto">Caveat on Abrar: only 16% of his balls were against tough batters, so his economy comes partly from softer opposition.</p></div>
+ <div class="grid2">${chart("ash",`One innings is ${Math.round(A.share_best)}% of Ashutosh Sharma's total F`,"Each bar is one of his "+A.matches+" matches in the last 4 years, best to worst. Without the best one he falls to 13th.",CH.ash,300)}
+ ${chart("oppb","Phil Salt faced the weakest attacks in the batting top 10","Average opposition strength (higher = tougher). He also dipped in 2026 (see his season line in the explorer).",CH.oppb,380)}</div>
+ ${chart("oppw","Mujeeb, Taskin and Abrar bowled least at tough batters","Share of balls bowled at the top quarter of batters (highlighted: the three lowest).",CH.oppw,420)}
+ <div class="grid2"><div class="card"><h3>Cricketer's checks: batters (T34)</h3>${chk("batters")}</div><div class="card"><h3>Cricketer's checks: bowlers (T34)</h3>${chk("bowlers")}</div></div>`}
+
+let tlKind="",tlQ="";
+function limitations(){return `<h2>Limitations and reproducibility</h2><div class="card"><h3>Limitations</h3><ul>
+<li>Must-win group games are not captured: the data has no league tables or net run rate.</li><li>Opponent quality is a column only; adjusting for it made bowler ranks less repeatable (P26).</li><li>Super overs are shown separately, not in F.</li><li>Venue is not modelled.</li><li>Delta (clutch vs own normal) is noise, so it is not ranked.</li><li>The exact order inside a top 10 is uncertain: the past top 10 finds only 1–3 of the future top 10 under any method.</li><li>Two bowler picks are judgment overrides of the score order.</li></ul></div>
+<div class="card"><h3>Independent reviews</h3><ul><li><b>Astra review (T24, T25, P24):</b> found two real bugs, both fixed: no-result matches were counted in F, and super-over WPA was missing.</li><li><b>Codex opponent review (T30):</b> opponent adjustment made bowlers less repeatable, so it is a column only (P26).</li></ul></div>
+<div class="card"><h3>Decision timeline (ASSUMPTIONS_LOG.md)</h3><div class="controls"><select id="tlk" aria-label="Filter by type"><option value="">All types</option>${[...new Set(D.timeline.map(x=>x.kind))].map(k=>`<option>${k}</option>`).join("")}</select><select id="tlp" aria-label="Filter by phase"><option value="">All phases</option>${[1,2,3,4,5,6,7,8].map(p=>`<option value="${p}">Phase ${p}</option>`).join("")}</select><input type="search" id="tlq" placeholder="Search decisions" aria-label="Search decisions"></div><p class="howto">Later rows supersede earlier ones. Early PENDING rows settled later: P19 → P19 DECIDED / P19b / P28–P30; P6b → P18b; P14c → P14d/P14e; P20 → P23/P27.</p><div id="tl" class="tbl" style="max-height:520px"></div></div>
+<div class="card"><h3>Reproduce</h3><div class="formula">.venv/bin/python analysis/p1_01_profile.py … p1_05_reconcile.py<br>.venv/bin/python analysis/p2_01_match_state.py<br>.venv/bin/python analysis/p3_01 … p3_03 → p4_01 → p5_01 … p5_06<br>.venv/bin/python analysis/p6_01 … p6_13<br>.venv/bin/python analysis/p8_01_dashboard.py   # this page</div></div>`}
+function tlRender(){const p=$("#tlp").value;let r=D.timeline.filter(x=>(!tlKind||x.kind===tlKind)&&(!p||String(x.phase)===p)&&(!tlQ||(x.id+" "+x.summary+" "+x.detail).toLowerCase().includes(tlQ)));fill($("#tl"),r,[{k:"id",l:"ID"},{k:"kind",l:"Type"},{k:"phase",l:"Phase",d:0},{k:"status",l:"Status",r:x=>`<span class="pill ${x.status==="Decided"||x.status==="Validated"?"acc":""}">${esc(x.status)}</span>`},{k:"summary",l:"Summary",r:x=>`${esc(x.summary)}${x.detail&&x.detail!==x.status?`<div class="howto">${esc(x.detail)}</div>`:""}`}],{})}
+
+/* ---------- shell ---------- */
+const BUILD={overview,data,pressure,performance,validation,rankings,picks,limitations};
+$("#tabs").innerHTML=TABS.map(([k,l])=>`<button role="tab" type="button" id="tab-${k}" aria-controls="p-${k}" aria-selected="false" tabindex="-1">${l}</button>`).join("");
+$("#main").innerHTML=TABS.map(([k])=>`<section role="tabpanel" id="p-${k}" aria-labelledby="tab-${k}" hidden></section>`).join("");
+$("#foot").textContent=`Data: supplied CSVs, ${K.supplied_balls.toLocaleString()} balls (${K.balls.toLocaleString()} with ${K.recovered_balls} recovered super-over balls) · Built ${D.built} by analysis/p8_01_dashboard.py · Makes no network requests`;
+const done=new Set();
+function show(k){if(!BUILD[k])k="overview";TABS.forEach(([t])=>{const on=t===k;$("#p-"+t).hidden=!on;const b=$("#tab-"+t);b.setAttribute("aria-selected",on);b.tabIndex=on?0:-1});
+ const p=$("#p-"+k);if(!done.has(k)){p.innerHTML=BUILD[k]();done.add(k);
+  if(k==="pressure")$("#hmseg").querySelectorAll("button").forEach(b=>b.onclick=()=>{hmInn=b.dataset.v;$("#hmseg").querySelectorAll("button").forEach(z=>z.setAttribute("aria-pressed",z===b));draw("heat")});
+  if(k==="performance"){shrinkText();$("#shrinkN").oninput=e=>{shrinkN=+e.target.value;shrinkText();draw("shrink")}}
+  if(k==="validation"){$("#valseg").querySelectorAll("button").forEach(b=>b.onclick=()=>{valRole=b.dataset.v;$("#valseg").querySelectorAll("button").forEach(z=>z.setAttribute("aria-pressed",z===b));draw("ovn");ovnTable()});setTimeout(ovnTable)}
+  if(k==="rankings")setTimeout(rankInit);
+  if(k==="limitations")setTimeout(()=>{$("#tlk").onchange=e=>{tlKind=e.target.value;tlRender()};$("#tlp").onchange=tlRender;$("#tlq").oninput=e=>{tlQ=e.target.value.toLowerCase();tlRender()};tlRender()})}
+ if(k==="pressure")CH.heat&&0;setTimeout(()=>p.querySelectorAll(".plot[id]").forEach(e=>draw(e.id)),0)}
+$("#tabs").addEventListener("click",e=>{const b=e.target.closest("[role=tab]");if(b)location.hash=b.id.slice(4)});
+$("#tabs").addEventListener("keydown",e=>{const i=TABS.findIndex(([k])=>$("#tab-"+k).tabIndex===0);let j=e.key==="ArrowRight"?i+1:e.key==="ArrowLeft"?i-1:null;if(j==null)return;j=(j+TABS.length)%TABS.length;location.hash=TABS[j][0];$("#tab-"+TABS[j][0]).focus()});
+CH.heat=CH.heat;window.addEventListener("hashchange",()=>show(location.hash.slice(1)));show(location.hash.slice(1));
+</script>

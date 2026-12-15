@@ -1,0 +1,16 @@
+{
+  "mcpServers": {
+    "cricket": {
+      "type": "stdio",
+      "command": "/Users/massgethu/Downloads/RR-External/cricket-mcp/node_modules/.bin/tsx",
+      "args": ["/Users/massgethu/Downloads/RR-External/cricket-mcp/src/index.ts", "serve"]
+    },
+    "cricketdatabase": {
+      "type": "http",
+      "url": "https://api.cricketdatabase.com/mcp",
+      "headers": {
+        "Authorization": "Bearer ${CRICKETDATABASE_API_KEY:-}"
+      }
+    }
+  }
+}
